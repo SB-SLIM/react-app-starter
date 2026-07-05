@@ -28,7 +28,7 @@ export type UIProviderProps = {
   systemMode?: SystemMode
   /** Forced initial mode (light | dark | system). */
   mode?: Mode
-  /** Persisted settings (e.g. hydrated from a cookie). null = library defaults. */
+  /** Persisted settings (e.g. hydrated from a cookie). `{}` / null = library defaults. */
   settingsCookie?: Settings | null
 }
 

@@ -1,6 +1,5 @@
 import React from 'react'
 import { clsx } from 'clsx'
-import { Card, CardHeader, CardContent, CardAction } from '../components/Card'
 
 export interface LayoutCardProps extends React.HTMLAttributes<HTMLDivElement> {
   header?: React.ReactNode
@@ -17,29 +16,36 @@ export const LayoutCard: React.FC<LayoutCardProps> = ({
   shadow = true,
   flush = false,
   contentClassName,
+  className,
   ...rest
 }) => {
   const hasHeader = header !== undefined || action !== undefined
 
   return (
-    <Card shadow={shadow} {...rest}>
-      {hasHeader && (
-        <CardHeader className="border-b border-gray-200 dark:border-gray-700">
-          <div className="flex items-center justify-between">
-            {header}
-            {action && <CardAction>{action}</CardAction>}
-          </div>
-        </CardHeader>
+    <div
+      className={clsx(
+        'rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900',
+        shadow && 'shadow-sm',
+        className,
       )}
-      <CardContent
+      {...rest}
+    >
+      {hasHeader && (
+        <div className="flex items-center justify-between border-b border-gray-200 p-6 dark:border-gray-700">
+          {header}
+          {action}
+        </div>
+      )}
+      <div
         className={clsx(
+          'p-6',
           !hasHeader && 'pt-6',
           flush && '!p-0',
           contentClassName,
         )}
       >
         {children}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   )
 }
