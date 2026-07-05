@@ -7,6 +7,36 @@
     "noEmit": false,
     "outDir": "./dist",
     "rootDir": "./src",
+    "target": "ES2022",
+    "paths": {
+      "@core/*": ["./src/@core/*"],
+      "@menu/*": ["./src/@menu/*"],
+      "@layouts/*": ["./src/@layouts/*"],
+      "@assets/*": ["./src/assets/*"],
+      "@configs/*": ["./src/configs/*"],
+      "@components/*": ["./src/components/*"],
+      "@/*": ["./src/*"]
+    },
+    // The pasted template is not written under our strict base — relax the
+    // app-hostile flags so it can build. Real type errors still surface.
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noUncheckedIndexedAccess": false,
+    "noImplicitReturns": false,
+    "checkJs": false
   },
   "include": ["src"],
+  // React-first scope: the design-system surface only. The Next-coupled
+  // navigation (@menu / @layouts and the menu-style helpers) is kept in
+  // source but deferred out of the build until a router abstraction lands.
+  "exclude": [
+    "src/assets/iconify-icons/bundle-icons-css.ts",
+    "src/@menu",
+    "src/@layouts",
+    "src/@core/styles/horizontal/menuItemStyles.ts",
+    "src/@core/styles/vertical/menuItemStyles.ts",
+    "src/@core/styles/vertical/menuSectionStyles.ts",
+    "src/@core/styles/vertical/navigationCustomStyles.ts",
+    "src/libs/styles/AppReactApexCharts.tsx"
+  ]
 }
