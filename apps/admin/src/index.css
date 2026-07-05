@@ -1,14 +1,30 @@
-/* Single Tailwind entry — tokens, base styles and dark-mode variant live in
- * the shared UI package so every app stays visually consistent. */
+/* Single Tailwind entry — MUI theme bridge (tokens + base) ships in the shared
+ * UI package; each app adds its own scales + variants below. */
 @import '@sb-codex/ui-components/theme.css';
 
 /* react-datepicker base styles (consumed by ui-components <DatePicker />). */
 @import 'react-datepicker/dist/react-datepicker.css';
 
-/* App-level palette. The package ships only the semantic `primary-*` base;
- * each app declares its own secondary/surface scale (and may override primary).
- * The /showcase "Runtime theme override" demo swaps these tokens at runtime. */
+/* Tailwind `dark:` variant follows the MUI colour scheme (colorSchemeSelector:
+ * 'data' → `data-mui-color-scheme="dark"` on <html>), so utilities and MUI
+ * components switch together. */
+@custom-variant dark (&:where([data-mui-color-scheme='dark'], [data-mui-color-scheme='dark'] *));
+
+/* App-level palette. `primary-*` is the semantic scale used by the app's inline
+ * Tailwind classes; secondary/surface are app-specific. */
 @theme {
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+  --color-primary-950: #1e1b4b;
+
   --color-secondary-50: #f5f3ff;
   --color-secondary-500: #8b5cf6;
   --color-secondary-600: #7c3aed;
