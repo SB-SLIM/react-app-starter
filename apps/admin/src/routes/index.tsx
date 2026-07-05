@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { SignupForm } from '@/features/auth/components/SignupForm'
 
 export const Route = createFileRoute('/')({
-  component: () => <SignupForm />,
+  component: () => (
+    <div style={{ padding: 24 }}>Home — page under reconstruction</div>
+  ),
 })

@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ShowcasePage } from '@/features/showcase/ShowcasePage'
 
 export const Route = createFileRoute('/showcase')({
-  component: ShowcasePage,
+  component: () => (
+    <div style={{ padding: 24 }}>Showcase — page under reconstruction</div>
+  ),
 })

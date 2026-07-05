@@ -1,11 +1,7 @@
-import { createFileRoute, redirect } from '@tanstack/react-router'
-import { LoginForm } from '@/features/auth/components/LoginForm'
-import { authClient } from '@/features/auth/api/authClient'
+import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/login')({
-  beforeLoad: async () => {
-    const session = await authClient.getSession()
-    if (session?.user.platformRole) throw redirect({ to: '/' })
-  },
-  component: () => <LoginForm />,
+  component: () => (
+    <div style={{ padding: 24 }}>Login — page under reconstruction</div>
+  ),
 })
