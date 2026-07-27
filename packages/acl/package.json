@@ -53,7 +53,7 @@
   "peerDependencies": {
     "@sb-codex/api-contracts": "workspace:^",
     "@trpc/server": "^11.0.0",
-    "react": "^19.2.7"
+    "react": "^19.2.8"
   },
   "devDependencies": {
     "@sb-codex/api-contracts": "workspace:^",
@@ -61,7 +61,7 @@
     "@trpc/server": "^11.0.0",
     "@types/react": "^19.2.17",
     "happy-dom": "^20.8.9",
-    "react": "^19.2.7",
+    "react": "^19.2.8",
     "vitest": "^3.2.6"
   }
 }

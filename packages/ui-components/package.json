@@ -95,12 +95,12 @@
     "@mui/material-nextjs": "^9.1.1",
     "@mui/system": "^9.2.0",
     "@mui/utils": "^9.2.0",
-    "@types/react": "^19.1.16",
-    "@types/react-dom": "^19.1.0",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
     "@types/stylis": "^4.2.7",
     "next": "^16.2.7",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
     "tailwindcss": "^4.3.0",
     "tailwindcss-logical": "^4.1.0"
   }
