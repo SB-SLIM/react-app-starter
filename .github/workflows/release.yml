@@ -31,7 +31,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Create release PR
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
           title: 'chore: release packages'
           commit: 'chore: release packages'
