@@ -1,5 +1,5 @@
 # Traefik production config
-# Mounted at /etc/traefik/traefik.yml inside the container.
+# Mounted (with the whole infra/traefik/ directory) at /etc/traefik/config/traefik.prod.yml.
 #
 # Let's Encrypt strategy
 # ──────────────────────
@@ -36,7 +36,7 @@ entryPoints:
 
 providers:
   file:
-    filename: /etc/traefik/dynamic.yml
+    filename: /etc/traefik/config/dynamic.prod.yml
     watch: true
 
 certificatesResolvers:

@@ -25,14 +25,18 @@ services:
   traefik:
     image: traefik:v3.1
     command:
-      - '--configFile=/etc/traefik/traefik.yml'
+      - '--configFile=/etc/traefik/config/traefik.prod.yml'
     ports:
       - '80:80'
       - '443:443'
-      - '8090:8080'
+      # Dashboard/API (insecure mode, no auth): localhost only. Docker bypasses UFW,
+      # so a bare '8090:8080' was reachable from the internet.
+      # Access: ssh -p 2222 -L 8090:127.0.0.1:8090 bslim@<vps> -> http://localhost:8090
+      - '127.0.0.1:8090:8080'
     volumes:
-      - ../traefik/traefik.prod.yml:/etc/traefik/traefik.yml:ro
-      - ../traefik/dynamic.prod.yml:/etc/traefik/dynamic.yml:ro
+      # Mount the directory, not single files: `git pull` replaces files with new
+      # inodes, and a single-file bind mount keeps serving the old content.
+      - ../traefik:/etc/traefik/config:ro
       - ../traefik/acme.json:/certs/acme.json
     networks: [saas_net]
     restart: unless-stopped
