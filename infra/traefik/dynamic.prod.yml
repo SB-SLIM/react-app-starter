@@ -32,6 +32,15 @@ http:
       tls:
         certResolver: letsencrypt
 
+    # ip-tv-shop (EverShop) - stack lives in ~/ip-tv-shop, repo SB-SLIM/ip-tv-shop
+    iptv-shop:
+      rule: 'Host(`iptv-shop.slimbouchoucha.tn`)'
+      service: iptv-shop
+      priority: 1
+      entryPoints: [websecure]
+      tls:
+        certResolver: letsencrypt
+
   services:
     server:
       loadBalancer:
@@ -52,3 +61,8 @@ http:
       loadBalancer:
         servers:
           - url: 'http://superadmin:80'
+
+    iptv-shop:
+      loadBalancer:
+        servers:
+          - url: 'http://iptv-shop-app:3000'
